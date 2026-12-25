@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Prompt Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <button type="button" class="themeBtn" id="themeBtn">Light mode</button>
+    <h1>Quiz Prompt Maker</h1>
+    <p>Form bharo. Neeche tumhare liye AI ka ready prompt ban jayega. Use Claude, ChatGPT ya Gemini mein paste karo.</p>
+    <a class="pill" href="https://rtiwari0.github.io" target="_blank" rel="noopener">Portfolio Link</a>
+  </header>
+
+  <div class="layout">
+
+    <!-- LEFT: the form -->
+    <form class="box" id="form" onsubmit="return false">
+      <h2>1. Kahan use karna hai?</h2>
+      <label>AI / Output type
+        <select id="target">
+          <option value="syllabus" selected>Syllabus upload karo: AI mera prompt khud banaye</option>
+          <option value="claude">Claude: clickable quiz (artifact) banao</option>
+          <option value="chatgpt">ChatGPT: live CBT exam (Canvas) banao</option>
+          <option value="gemini">Gemini: live CBT exam (Canvas) banao</option>
+        </select>
+      </label>
+      <label id="finalWrap">Final quiz kahan banana hai?
+        <select id="finalTarget">
+          <option value="claude">Claude: clickable quiz (artifact)</option>
+          <option value="chatgpt">ChatGPT: live CBT exam (Canvas)</option>
+          <option value="gemini">Gemini: live CBT exam (Canvas)</option>
+        </select>
+      </label>
+      <p class="hint" id="targetHint"></p>
+
+      <h2>2. Topic aur syllabus</h2>
+      <label>Topic / Subject
+        <input type="text" id="topic" placeholder="jaise: MS Excel, Indian Polity, Python basics">
+      </label>
+
+      <div class="syllabusBox">
+        <label>Syllabus file upload karo (.txt ya text wala .pdf)
+          <input type="file" id="syllabusFile" accept=".txt,.pdf">
+        </label>
+        <p class="fileStatus" id="fileStatus"></p>
+        <label>Syllabus paste karo (ya upload ke baad yahan edit karo)
+          <textarea id="syllabus" rows="6" placeholder="Syllabus ya topics ki list yahan paste karo"></textarea>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="attached" checked> <span id="attachedText"></span>
+        </label>
+      </div>
+
+      <h2>3. Test settings</h2>
+      <div class="grid">
+        <label>Kitne questions?
+          <input type="number" id="count" value="10" min="1" max="300">
+        </label>
+        <label>Time (minutes)
+          <input type="number" id="minutes" value="10" min="1">
+        </label>
+      </div>
+      <button type="button" class="small" id="autoTime">1 minute per question lagao</button>
+
+      <div class="grid">
+        <label>Difficulty
+          <select id="level">
+            <option>Easy</option>
+            <option selected>Moderate</option>
+            <option>Difficult</option>
+            <option>Mixed</option>
+          </select>
+        </label>
+        <label>Question type
+          <select id="qtype">
+            <option value="mcq">MCQ (4 options)</option>
+            <option value="tf">True / False</option>
+            <option value="multi">Multiple Select</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Language
+        <select id="lang">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="both" selected>Both: English + Hindi</option>
+        </select>
+      </label>
+
+      <h2>4. Marking scheme</h2>
+      <div class="grid3">
+        <label>Sahi jawab
+          <input type="number" id="markCorrect" value="1" step="0.25" min="0">
+        </label>
+        <label>Galat (kat'ta hai)
+          <input type="number" id="markWrong" value="0.25" step="0.05" min="0">
+        </label>
+        <label>Chhoda hua
+          <input type="number" id="markBlank" value="0" step="0.25">
+        </label>
+      </div>
+
+      <button type="button" class="reset" id="resetBtn">Form reset karo</button>
+    </form>
+
+    <!-- RIGHT: the prompt -->
+    <section class="box result">
+      <h2>Tumhara Prompt</h2>
+      <p id="status"></p>
+      <textarea id="output" rows="22" readonly></textarea>
+      <p class="count" id="charCount"></p>
+
+      <div class="actions">
+        <button type="button" id="copyBtn">Prompt Copy Karo</button>
+        <button type="button" id="downloadBtn" class="second">.txt Download</button>
+      </div>
+
+      <div class="steps">
+        <h3>Ab kya karo</h3>
+        <ol id="stepList"></ol>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <a href="https://rtiwari0.github.io" target="_blank" rel="noopener">Portfolio Link</a>
+  </footer>
+
+  <!-- Reads text out of PDF files inside the browser -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
